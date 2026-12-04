@@ -1,5 +1,8 @@
-# Version updates: a weekly PR per ecosystem with what's new.
-# Security updates (enabled in the repo settings) open their own PRs as soon as an advisory lands.
+# Low-noise Dependabot (https://github.com/chelomama-dev/github-standard):
+# - Version updates: monthly, one grouped PR per ecosystem, never more than one open at a time, and a 7-day cooldown
+#   that skips releases younger than a week.
+# - Security updates: grouped per ecosystem. Which alerts get a PR is decided by the repo's auto-triage rule
+#   (high and critical only); repo-level "Dependabot security updates" stays off. The cooldown doesn't delay them.
 version: 2
 
 updates:
@@ -8,48 +11,44 @@ updates:
       - /src/*
       - /tests/*
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 1
     groups:
-      # Aspire and the .NET/EF packages release together, so they move together
       dotnet:
+        applies-to: version-updates
         patterns: ["*"]
-        update-types: [minor, patch]
-      # Major versions may break things, so they get their own PR, but one for all projects
-      # (without this group each major bump opens one PR per project)
-      dotnet-major:
+      dotnet-security:
+        applies-to: security-updates
         patterns: ["*"]
-        update-types: [major]
-    open-pull-requests-limit: 5
 
   - package-ecosystem: npm
     directory: /web
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 1
     groups:
-      angular:
-        patterns: ["@angular/*", "@angular-devkit/*"]
-      frontend:
+      web:
+        applies-to: version-updates
         patterns: ["*"]
-        exclude-patterns: ["@angular/*", "@angular-devkit/*"]
-        update-types: [minor, patch]
-      frontend-major:
+      web-security:
+        applies-to: security-updates
         patterns: ["*"]
-        exclude-patterns: ["@angular/*", "@angular-devkit/*"]
-        update-types: [major]
     ignore:
-      # The Angular compiler uses the TypeScript JS API, which TypeScript 7 (the Go port) doesn't ship.
-      # Angular declares the supported range; move TypeScript when Angular does.
+      # Angular supports one TypeScript major at a time: bump it with Angular, by hand.
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
-    open-pull-requests-limit: 5
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 1
     groups:
       actions:
         patterns: ["*"]
