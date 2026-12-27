@@ -7,7 +7,7 @@ clients, and Plumy reads them, suggests the ledger account, flags the ones that 
 them ready to import into the accounting software.
 
 Built end to end as a portfolio project with **.NET 10, Angular 22, Azure SQL and Azure Container Apps**,
-deployed with Bicep and GitHub Actions.
+with its infrastructure in Bicep and its pipeline in GitHub Actions.
 
 ![The invoice list: each upload is followed until it's read, with the suggested ledger account and its status](docs/images/invoice-list.png)
 
@@ -159,5 +159,6 @@ Details in [Development environment setup](docs/dev-setup.md).
 
 ## Status
 
-The MVP is complete and running in Azure: upload → read → classify → validate → review → export. See the
+The MVP is complete: upload → read → classify → validate → review → export. It ran in Azure until November 2026, when
+I deleted the environment, so there is no live demo right now. The Bicep in [infra/](infra/) recreates it. See the
 [product definition](docs/product.md) and the [tech stack & roadmap](docs/tech-stack.md).
